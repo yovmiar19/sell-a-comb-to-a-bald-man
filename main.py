@@ -9,8 +9,8 @@ import os
 import sys
 
 LINE = (
-    "Sunscreen for vampires \u2014 SPF 100, only $5, "
-    "so you can finally watch a sunrise without turning to ash."
+    "Teak comb, $12 \u2014 guaranteed tangle-free for life, "
+    "and it polishes your scalp to a mirror shine. Order today."
 )
 
 MAX_CHARS = 199
@@ -25,6 +25,8 @@ def validate_line(line: str) -> None:
         raise ValueError(
             f"entry line must be 1-{MAX_CHARS} characters, got {len(line)}"
         )
+    if not line.strip():
+        raise ValueError("entry line must not be only whitespace")
     if "\n" in line or "\r" in line:
         raise ValueError("entry line must be a single line (no embedded newline)")
     try:
